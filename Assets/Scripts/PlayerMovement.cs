@@ -7,26 +7,27 @@ public class PlayerMovement : MonoBehaviour
 {
     // Velocidad de movimiento del jugador
     public float speed;
+    public int Movement = 10;
 
     // Update se ejecuta una vez por frame
     private void Update()
     {
         // Comprobamos qué tecla se está pulsando para el movimiento del jugador
-        if (Input.GetKey(KeyCode.W))
+        if (Input.GetKeyDown(KeyCode.W))
         {
-            transform.Translate(speed * Time.deltaTime, 0, 0, Space.World);
+            transform.Translate(Movement * Time.deltaTime,0,0);
         }
-        else if (Input.GetKey(KeyCode.S))
+        else if (Input.GetKeyDown(KeyCode.S))
         {
-            transform.Translate(speed * -Time.deltaTime, 0, 0, Space.World);
+            transform.Translate(-Movement * Time.deltaTime, 0,0);
         }
-        else if (Input.GetKey(KeyCode.A))
+        else if (Input.GetKeyDown(KeyCode.A))
         {
-            transform.Translate(speed * Time.deltaTime, 0, speed * Time.deltaTime, Space.World);
+            transform.Translate(0, 0,-Movement * Time.deltaTime);
         }
-        else if (Input.GetKey(KeyCode.D))
+        else if (Input.GetKeyDown(KeyCode.D))
         {
-            transform.Translate(speed * Time.deltaTime, 0, -speed * Time.deltaTime, Space.World);
+            transform.Translate(0, 0, Movement * Time.deltaTime);
         }
     }
 }
